@@ -1,14 +1,914 @@
-<div class="form-group">
-  <label for="admin-gallery-title">Judul Bagian Galeri Foto</label>
-  <input type="text" id="admin-gallery-title" placeholder="Contoh: Galeri Foto / Dokumentasi Unit" />
-</div>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">Saladin Mansion Margonda – Tower A</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --card: #141414;
+      --gold: #d4af37;
+      --gold-light: #f5d67a;
+      --border: #2a2a2a;
+      --text: #f5f5f5;
+      --muted: #a3a3a3;
+      --font: 'Plus Jakarta Sans', sans-serif;
+    }
 
-<div class="admin-section" id="admin-gallery-categories-section">
-  <h4>Ubah Nama Kategori / Tab Galeri</h4>
-  <div id="admin-category-list"></div>
-  <div style="display: flex; gap: 8px; margin-top: 8px;">
-    <input type="text" id="new-category-name" placeholder="Nama kategori baru..." />
-    <button type="button" onclick="addGalleryCategory()">Tambah</button>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 500px;
+      min-height: 100vh;
+      background: var(--bg);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      padding-bottom: 48px;
+      position: relative;
+    }
+
+    /* Toast Notification */
+    #toast-banner {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-120%);
+      width: calc(100% - 24px);
+      max-width: 476px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #1a1a1a;
+      border: 1px solid var(--gold);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 9999;
+      transition: transform 0.25s ease;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+    }
+
+    #toast-banner.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    #toast-banner.error {
+      border-color: #ef4444;
+      color: #fecaca;
+    }
+
+    /* Header */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .brand-tagline {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .icon-btn {
+      background: var(--card);
+      color: var(--gold);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--gold);
+    }
+
+    .section {
+      padding: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .desc-text {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .card-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-name {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .card-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .card-price {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #0a0a0a;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .btn-dark {
+      background: #1e1e1e;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      background: #3b1212;
+      color: #fca5a5;
+      border: 1px solid #7f1d1d;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .facility-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .facility-chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    /* Gallery & Tabs */
+    .tabs-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--gold);
+      color: #0a0a0a;
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .gallery-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 135px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-caption {
+      padding: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Admin Modal / Drawer */
+    #admin-panel {
+      display: none;
+      padding: 18px;
+      background: #101010;
+    }
+
+    #admin-panel.active {
+      display: block;
+    }
+
+    .admin-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .admin-box h4 {
+      font-size: 13px;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 10px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input, select {
+      width: 100%;
+      background: #0b0b0b;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-family: var(--font);
+    }
+
+    .flex-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .status-note {
+      display: block;
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--gold-light);
+      min-height: 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div id="toast-banner"></div>
+
+  <div class="app-container">
+    <header class="top-bar">
+      <div>
+        <div id="display-site-name" class="brand-title">Saladin Mansion Margonda – Tower A</div>
+        <div id="display-tagline" class="brand-tagline">ruang yang terawat dan nyaman</div>
+      </div>
+      <button type="button" class="icon-btn" onclick="toggleAdminPanel()" title="Panel Admin">⚙️</button>
+    </header>
+
+    <!-- Halaman Publik -->
+    <main id="public-view">
+      <section class="section">
+        <p id="display-description" class="desc-text">
+          City View ITC Depok, dekat Stasiun Depok Baru, Margocity, D'Mall, Pesona Square, ITC Depok.
+        </p>
+        <div class="meta-row">
+          <span>Status: Tersedia</span>
+          <span>Pengunjung: <strong id="visitor-count">0</strong></span>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">Daftar Harga Sewa</div>
+        <div id="price-list" class="grid-cards"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">Paket Sewa</div>
+        <div id="package-list" class="grid-cards"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">Fasilitas Unit</div>
+        <div id="facility-list" class="facility-list"></div>
+      </section>
+
+      <section class="section">
+        <div id="gallery-section-title" class="section-title">Galeri Foto</div>
+        <div id="gallery-tabs" class="tabs-row"></div>
+        <div id="gallery-grid" class="gallery-grid"></div>
+      </section>
+    </main>
+
+    <!-- Panel Admin -->
+    <section id="admin-panel">
+      <div class="flex-row" style="justify-content: space-between; margin-bottom: 14px;">
+        <h3 style="font-size: 15px; color: var(--gold);">Panel Admin</h3>
+        <button type="button" class="btn-dark" onclick="toggleAdminPanel()">Tutup</button>
+      </div>
+
+      <!-- Login Admin -->
+      <div id="admin-login-box" class="admin-box">
+        <h4>Login Admin Supabase</h4>
+        <div class="form-group">
+          <label for="admin-email">Email</label>
+          <input type="email" id="admin-email" placeholder="email-admin@gmail.com" />
+        </div>
+        <div class="form-group">
+          <label for="admin-password">Password</label>
+          <input type="password" id="admin-password" placeholder="Password" />
+        </div>
+        <button type="button" class="btn-gold" style="width: 100%;" onclick="loginAdmin()">Masuk</button>
+        <small id="status-login" class="status-note"></small>
+      </div>
+
+      <!-- Konten Admin Setelah Login -->
+      <div id="admin-dashboard" class="hidden">
+        <div class="flex-row" style="justify-content: space-between;">
+          <span id="admin-user-label" style="font-size: 12px; color: var(--muted);"></span>
+          <button type="button" class="btn-danger" onclick="logoutAdmin()">Keluar</button>
+        </div>
+
+        <!-- Pengaturan Umum & Judul Galeri -->
+        <div class="admin-box">
+          <h4>Pengaturan Utama & Judul Galeri</h4>
+          <div class="form-group">
+            <label for="admin-site-name">Nama Properti / Website</label>
+            <input type="text" id="admin-site-name" />
+          </div>
+          <div class="form-group">
+            <label for="admin-tagline">Tagline</label>
+            <input type="text" id="admin-tagline" />
+          </div>
+          <div class="form-group">
+            <label for="admin-description">Deskripsi & Lokasi</label>
+            <input type="text" id="admin-description" />
+          </div>
+          <div class="form-group">
+            <label for="admin-wa">Nomor WhatsApp (format 628...)</label>
+            <input type="text" id="admin-wa" />
+          </div>
+          <div class="form-group">
+            <label for="admin-gallery-title">Judul Bagian Galeri Foto</label>
+            <input type="text" id="admin-gallery-title" placeholder="Contoh: Galeri Foto" />
+          </div>
+          <button type="button" class="btn-gold" onclick="saveSiteSettings()">Simpan Pengaturan</button>
+          <small id="status-settings" class="status-note"></small>
+        </div>
+
+        <!-- Kelola & Ubah Nama Kategori Galeri -->
+        <div class="admin-box">
+          <h4>Ubah Nama Kategori / Tab Galeri</h4>
+          <div id="admin-category-list"></div>
+          <div class="flex-row" style="margin-top: 8px;">
+            <input type="text" id="new-category-name" placeholder="Nama kategori baru..." />
+            <button type="button" class="btn-gold" onclick="addGalleryCategory()">Tambah</button>
+          </div>
+          <small id="status-gallery-categories" class="status-note"></small>
+        </div>
+
+        <!-- Upload Foto Galeri -->
+        <div class="admin-box">
+          <h4>Upload Foto Galeri</h4>
+          <div class="form-group">
+            <label for="gallery-category-select">Kategori Foto</label>
+            <select id="gallery-category-select"></select>
+          </div>
+          <div class="form-group">
+            <label for="gallery-caption-input">Keterangan Foto</label>
+            <input type="text" id="gallery-caption-input" placeholder="Opsional" />
+          </div>
+          <div class="form-group">
+            <label for="gallery-file-input">Pilih File Gambar</label>
+            <input type="file" id="gallery-file-input" accept="image/*" />
+          </div>
+          <button type="button" class="btn-gold" onclick="uploadGalleryPhoto()">Upload Foto</button>
+          <small id="status-gallery-upload" class="status-note"></small>
+          <div id="admin-gallery-list" style="margin-top: 12px;"></div>
+        </div>
+      </div>
+    </section>
   </div>
-  <small id="status-gallery-categories" class="admin-status"></small>
-</div>
+
+  <script>
+    const SUPABASE_URL = 'https://ntkijwbismexpmgvaxxk.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_FYFalwa-7IFMLNFcw0MZSA_QQY5LxXA';
+    const STORAGE_BUCKET = 'saladin-gallery';
+
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    let currentWaNumber = '6281283309050';
+    let galleryCategories = [];
+    let allGalleryItems = [];
+    let activeGalleryFilter = 'Semua';
+
+    function showToast(message, isError = false) {
+      const toast = document.getElementById('toast-banner');
+      toast.textContent = message;
+      toast.className = isError ? 'show error' : 'show';
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.className = '';
+      }, 3200);
+    }
+
+    function formatRupiah(num) {
+      return 'Rp' + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    function buildWaLink(text) {
+      return `https://api.whatsapp.com/send?phone=${currentWaNumber}&text=${encodeURIComponent(text)}`;
+    }
+
+    function toggleAdminPanel() {
+      const panel = document.getElementById('admin-panel');
+      const pubView = document.getElementById('public-view');
+      const isOpen = panel.classList.toggle('active');
+      pubView.classList.toggle('hidden', isOpen);
+    }
+
+    async function loadSiteSettings() {
+      const { data, error } = await supabaseClient
+        .from('site_settings')
+        .select('*')
+        .eq('id', 1)
+        .single();
+
+      if (error || !data) return;
+
+      currentWaNumber = data.whatsapp_number || '6281283309050';
+      document.getElementById('page-title').textContent = data.site_title || data.site_name;
+      document.getElementById('display-site-name').textContent = data.site_name;
+      document.getElementById('display-tagline').textContent = data.tagline;
+      document.getElementById('display-description').textContent = data.description;
+
+      const galleryTitle = data.gallery_title || 'Galeri Foto';
+      document.getElementById('gallery-section-title').textContent = galleryTitle;
+
+      // Isi form admin jika elemen tersedia
+      const elName = document.getElementById('admin-site-name');
+      if (elName) elName.value = data.site_name || '';
+      const elTag = document.getElementById('admin-tagline');
+      if (elTag) elTag.value = data.tagline || '';
+      const elDesc = document.getElementById('admin-description');
+      if (elDesc) elDesc.value = data.description || '';
+      const elWa = document.getElementById('admin-wa');
+      if (elWa) elWa.value = currentWaNumber;
+      const elGalTitle = document.getElementById('admin-gallery-title');
+      if (elGalTitle) elGalTitle.value = galleryTitle;
+    }
+
+    async function saveSiteSettings() {
+      const statusEl = document.getElementById('status-settings');
+      const payload = {
+        site_name: document.getElementById('admin-site-name').value.trim(),
+        site_title: document.getElementById('admin-site-name').value.trim(),
+        tagline: document.getElementById('admin-tagline').value.trim(),
+        description: document.getElementById('admin-description').value.trim(),
+        whatsapp_number: document.getElementById('admin-wa').value.trim(),
+        gallery_title: document.getElementById('admin-gallery-title').value.trim() || 'Galeri Foto',
+        updated_at: new Date().toISOString()
+      };
+
+      const { error } = await supabaseClient
+        .from('site_settings')
+        .update(payload)
+        .eq('id', 1);
+
+      if (error) {
+        statusEl.textContent = 'Gagal menyimpan: ' + error.message;
+        showToast('Gagal menyimpan pengaturan', true);
+        return;
+      }
+
+      statusEl.textContent = 'Pengaturan berhasil disimpan.';
+      showToast('Pengaturan & judul galeri berhasil disimpan!');
+      await loadSiteSettings();
+      await loadPricesAndPackages();
+    }
+
+    async function loadPricesAndPackages() {
+      const { data: prices } = await supabaseClient
+        .from('price_items')
+        .select('*')
+        .order('sort_order', { ascending: true });
+
+      const priceContainer = document.getElementById('price-list');
+      priceContainer.innerHTML = (prices || []).map(item => `
+        <div class="card-box">
+          <div>
+            <div class="card-name">${item.duration}</div>
+            <div class="card-price">${formatRupiah(item.price)}</div>
+          </div>
+          <a class="btn-gold" target="_blank" rel="noopener" href="${buildWaLink(`Halo Admin, saya ingin booking ${item.duration} (${formatRupiah(item.price)}) di Saladin Mansion Tower A.`)}">
+            Pilih
+          </a>
+        </div>
+      `).join('');
+
+      const { data: packages } = await supabaseClient
+        .from('packages')
+        .select('*')
+        .order('sort_order', { ascending: true });
+
+      const pkgContainer = document.getElementById('package-list');
+      pkgContainer.innerHTML = (packages || []).map(pkg => `
+        <div class="card-box">
+          <div>
+            <div class="card-name">${pkg.name}</div>
+            <div class="card-sub">${pkg.time_range}</div>
+            <div class="card-price">${formatRupiah(pkg.price)}</div>
+          </div>
+          <a class="btn-gold" target="_blank" rel="noopener" href="${buildWaLink(`Halo Admin, saya ingin booking paket ${pkg.name} (${pkg.time_range}) - ${formatRupiah(pkg.price)} di Saladin Mansion Tower A.`)}">
+            Pilih
+          </a>
+        </div>
+      `).join('');
+    }
+
+    async function loadFacilities() {
+      const { data } = await supabaseClient
+        .from('facilities')
+        .select('*')
+        .order('sort_order', { ascending: true });
+
+      document.getElementById('facility-list').innerHTML = (data || []).map(f => `
+        <span class="facility-chip">${f.name}</span>
+      `).join('');
+    }
+
+    async function loadGalleryConfig() {
+      const { data: cats, error } = await supabaseClient
+        .from('gallery_categories')
+        .select('*')
+        .order('sort_order', { ascending: true });
+
+      if (!error && cats) {
+        galleryCategories = cats;
+        renderGalleryTabs();
+        renderAdminCategoryInputs();
+        updateUploadCategoryDropdown();
+      }
+    }
+
+    function renderGalleryTabs() {
+      const tabContainer = document.getElementById('gallery-tabs');
+      const tabs = ['Semua', ...galleryCategories.map(c => c.name)];
+      if (!tabs.includes(activeGalleryFilter)) activeGalleryFilter = 'Semua';
+
+      tabContainer.innerHTML = tabs.map(name => `
+        <button type="button" class="tab-btn ${name === activeGalleryFilter ? 'active' : ''}" onclick="selectGalleryTab('${name.replace(/'/g, "\\'")}')">
+          ${name}
+        </button>
+      `).join('');
+    }
+
+    function selectGalleryTab(categoryName) {
+      activeGalleryFilter = categoryName;
+      renderGalleryTabs();
+      renderGalleryGrid();
+    }
+
+    function updateUploadCategoryDropdown() {
+      const selectEl = document.getElementById('gallery-category-select');
+      if (!selectEl) return;
+      selectEl.innerHTML = galleryCategories.map(c => `
+        <option value="${c.name}">${c.name}</option>
+      `).join('');
+    }
+
+    function renderAdminCategoryInputs() {
+      const container = document.getElementById('admin-category-list');
+      if (!container) return;
+
+      container.innerHTML = galleryCategories.map(cat => `
+        <div class="flex-row">
+          <input type="text" id="cat-input-${cat.id}" value="${cat.name}" />
+          <button type="button" class="btn-gold" onclick="renameGalleryCategory(${cat.id}, '${cat.name.replace(/'/g, "\\'")}')">Simpan</button>
+          <button type="button" class="btn-danger" onclick="deleteGalleryCategory(${cat.id}, '${cat.name.replace(/'/g, "\\'")}')">Hapus</button>
+        </div>
+      `).join('');
+    }
+
+    async function renameGalleryCategory(id, oldName) {
+      const newName = document.getElementById(`cat-input-${id}`).value.trim();
+      const statusEl = document.getElementById('status-gallery-categories');
+      if (!newName || newName === oldName) return;
+
+      const { error: catErr } = await supabaseClient
+        .from('gallery_categories')
+        .update({ name: newName })
+        .eq('id', id);
+
+      if (catErr) {
+        statusEl.textContent = 'Gagal mengubah nama: ' + catErr.message;
+        showToast('Gagal mengubah nama kategori', true);
+        return;
+      }
+
+      await supabaseClient
+        .from('gallery')
+        .update({ category: newName })
+        .eq('category', oldName);
+
+      if (activeGalleryFilter === oldName) activeGalleryFilter = newName;
+      statusEl.textContent = `Kategori "${oldName}" diubah menjadi "${newName}".`;
+      showToast('Nama kategori galeri berhasil diperbarui!');
+      await loadGalleryConfig();
+      await loadGallery();
+    }
+
+    async function addGalleryCategory() {
+      const input = document.getElementById('new-category-name');
+      const statusEl = document.getElementById('status-gallery-categories');
+      const name = input.value.trim();
+      if (!name) return;
+
+      const { error } = await supabaseClient
+        .from('gallery_categories')
+        .insert({ name, sort_order: galleryCategories.length + 1 });
+
+      if (error) {
+        statusEl.textContent = 'Gagal menambah kategori: ' + error.message;
+        showToast('Gagal menambah kategori', true);
+        return;
+      }
+
+      input.value = '';
+      statusEl.textContent = `Kategori "${name}" ditambahkan.`;
+      showToast('Kategori galeri baru ditambahkan!');
+      await loadGalleryConfig();
+    }
+
+    async function deleteGalleryCategory(id, name) {
+      const statusEl = document.getElementById('status-gallery-categories');
+      const { error } = await supabaseClient
+        .from('gallery_categories')
+        .delete()
+        .eq('id', id);
+
+      if (error) {
+        statusEl.textContent = 'Gagal menghapus kategori: ' + error.message;
+        showToast('Gagal menghapus kategori', true);
+        return;
+      }
+
+      if (activeGalleryFilter === name) activeGalleryFilter = 'Semua';
+      statusEl.textContent = `Kategori "${name}" dihapus.`;
+      showToast(`Kategori "${name}" dihapus.`);
+      await loadGalleryConfig();
+    }
+
+    async function loadGallery() {
+      const { data } = await supabaseClient
+        .from('gallery')
+        .select('*')
+        .order('sort_order', { ascending: true });
+
+      allGalleryItems = data || [];
+      renderGalleryGrid();
+      renderAdminGalleryList();
+    }
+
+    function renderGalleryGrid() {
+      const grid = document.getElementById('gallery-grid');
+      const filtered = activeGalleryFilter === 'Semua'
+        ? allGalleryItems
+        : allGalleryItems.filter(item => item.category === activeGalleryFilter);
+
+      if (!filtered.length) {
+        grid.innerHTML = '<p style="font-size:12px;color:var(--muted);">Belum ada foto pada kategori ini.</p>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="gallery-item">
+          <img src="${item.image_url}" alt="${item.caption || item.category}" loading="lazy" />
+          <div class="gallery-caption"><strong>${item.category}</strong>${item.caption ? ` – ${item.caption}` : ''}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderAdminGalleryList() {
+      const listEl = document.getElementById('admin-gallery-list');
+      if (!listEl) return;
+
+      listEl.innerHTML = allGalleryItems.map(item => `
+        <div class="flex-row" style="justify-content: space-between; border-top: 1px solid var(--border); padding-top: 8px;">
+          <span style="font-size: 12px;">[${item.category}] ${item.caption || 'Tanpa judul'}</span>
+          <button type="button" class="btn-danger" onclick="deleteGalleryPhoto(${item.id}, '${(item.storage_path || '').replace(/'/g, "\\'")}')">Hapus</button>
+        </div>
+      `).join('');
+    }
+
+    async function uploadGalleryPhoto() {
+      const statusEl = document.getElementById('status-gallery-upload');
+      const fileInput = document.getElementById('gallery-file-input');
+      const category = document.getElementById('gallery-category-select').value;
+      const caption = document.getElementById('gallery-caption-input').value.trim();
+
+      if (!fileInput.files.length) {
+        showToast('Pilih file gambar terlebih dahulu', true);
+        return;
+      }
+
+      const file = fileInput.files[0];
+      const filePath = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+
+      const { error: uploadErr } = await supabaseClient.storage
+        .from(STORAGE_BUCKET)
+        .upload(filePath, file);
+
+      if (uploadErr) {
+        statusEl.textContent = 'Gagal upload: ' + uploadErr.message;
+        showToast('Gagal upload foto', true);
+        return;
+      }
+
+      const { data: pubData } = supabaseClient.storage
+        .from(STORAGE_BUCKET)
+        .getPublicUrl(filePath);
+
+      const { error: insertErr } = await supabaseClient
+        .from('gallery')
+        .insert({
+          category,
+          image_url: pubData.publicUrl,
+          storage_path: filePath,
+          caption,
+          sort_order: allGalleryItems.length + 1
+        });
+
+      if (insertErr) {
+        statusEl.textContent = 'Gagal simpan data galeri: ' + insertErr.message;
+        showToast('Gagal menyimpan foto ke galeri', true);
+        return;
+      }
+
+      fileInput.value = '';
+      document.getElementById('gallery-caption-input').value = '';
+      statusEl.textContent = 'Foto berhasil diunggah.';
+      showToast('Foto galeri berhasil ditambahkan!');
+      await loadGallery();
+    }
+
+    async function deleteGalleryPhoto(id, storagePath) {
+      const statusEl = document.getElementById('status-gallery-upload');
+      if (storagePath) {
+        await supabaseClient.storage.from(STORAGE_BUCKET).remove([storagePath]);
+      }
+      const { error } = await supabaseClient.from('gallery').delete().eq('id', id);
+      if (error) {
+        statusEl.textContent = 'Gagal hapus foto: ' + error.message;
+        showToast('Gagal menghapus foto', true);
+        return;
+      }
+      statusEl.textContent = 'Foto dihapus.';
+      showToast('Foto galeri berhasil dihapus.');
+      await loadGallery();
+    }
+
+    async function loginAdmin() {
+      const email = document.getElementById('admin-email').value.trim();
+      const password = document.getElementById('admin-password').value;
+      const statusEl = document.getElementById('status-login');
+
+      const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      if (error) {
+        statusEl.textContent = 'Login gagal: ' + error.message;
+        showToast('Login admin gagal', true);
+        return;
+      }
+
+      statusEl.textContent = '';
+      showToast('Berhasil masuk sebagai Admin');
+      await checkAdminSession();
+    }
+
+    async function logoutAdmin() {
+      await supabaseClient.auth.signOut();
+      showToast('Anda telah keluar dari mode Admin');
+      await checkAdminSession();
+    }
+
+    async function checkAdminSession() {
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      const loginBox = document.getElementById('admin-login-box');
+      const dashBox = document.getElementById('admin-dashboard');
+      const userLabel = document.getElementById('admin-user-label');
+
+      if (session && session.user) {
+        loginBox.classList.add('hidden');
+        dashBox.classList.remove('hidden');
+        userLabel.textContent = session.user.email;
+      } else {
+        loginBox.classList.remove('hidden');
+        dashBox.classList.add('hidden');
+        userLabel.textContent = '';
+      }
+    }
+
+    async function loadVisitorCount() {
+      const { data, error } = await supabaseClient.rpc('increment_visitor_count');
+      if (!error && data !== null) {
+        document.getElementById('visitor-count').textContent = Number(data).toLocaleString('id-ID');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await loadSiteSettings();
+      await loadGalleryConfig();
+      await loadPricesAndPackages();
+      await loadFacilities();
+      await loadGallery();
+      await loadVisitorCount();
+      await checkAdminSession();
+    });
+  </script>
+</body>
+</html>
