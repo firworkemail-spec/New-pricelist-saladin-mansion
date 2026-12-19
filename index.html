@@ -33,149 +33,57 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 500px;
-      margin: 0 auto;
-      padding: 18px 16px;
-    }
+    .container { max-width: 500px; margin: 0 auto; padding: 18px 16px; }
 
     .header-card {
-      position: relative;
-      overflow: hidden;
+      position: relative; overflow: hidden;
       background: linear-gradient(155deg, #fffdf9 0%, #fff7e6 55%, #f9eed4 100%);
-      border: 1px solid rgba(184, 134, 11, 0.28);
-      border-radius: 22px;
-      padding: 26px 20px 22px;
-      text-align: center;
-      margin-bottom: 16px;
+      border: 1px solid rgba(184, 134, 11, 0.28); border-radius: 22px;
+      padding: 26px 20px 22px; text-align: center; margin-bottom: 16px;
       box-shadow: 0 10px 28px rgba(120, 92, 20, 0.08);
     }
-
     .header-card::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 15%; right: 15%;
-      height: 3px;
+      content: ""; position: absolute; top: 0; left: 15%; right: 15%; height: 3px;
       background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
     }
-
     .badge-tower {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      color: #8a6204;
-      background: rgba(217, 167, 38, 0.16);
-      border: 1px solid rgba(184, 134, 11, 0.35);
-      padding: 5px 14px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-      font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px; font-size: 11px;
+      letter-spacing: 1.4px; text-transform: uppercase; color: #8a6204;
+      background: rgba(217, 167, 38, 0.16); border: 1px solid rgba(184, 134, 11, 0.35);
+      padding: 5px 14px; border-radius: 999px; margin-bottom: 12px; font-weight: 700;
     }
 
-    h1#site-name {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 23px;
-      font-weight: 700;
-      line-height: 1.25;
-      color: #1f1d1a;
-      margin-bottom: 6px;
-    }
-
-    p#site-tagline {
-      font-size: 13px;
-      color: #8a6204;
-      font-style: italic;
-      font-weight: 500;
-      margin-bottom: 12px;
-    }
-
-    .gold-divider-sm {
-      width: 48px;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--gold-color), transparent);
-      margin: 0 auto 12px;
-      border-radius: 2px;
-    }
-
-    p#site-desc {
-      font-size: 13px;
-      color: #44403c;
-      line-height: 1.6;
-      max-width: 95%;
-      margin: 0 auto;
-    }
+    h1#site-name { font-family: 'Playfair Display', Georgia, serif; font-size: 23px; font-weight: 700; line-height: 1.25; color: #1f1d1a; margin-bottom: 6px; }
+    p#site-tagline { font-size: 13px; color: #8a6204; font-style: italic; font-weight: 500; margin-bottom: 12px; }
+    .gold-divider-sm { width: 48px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold-color), transparent); margin: 0 auto 12px; border-radius: 2px; }
+    p#site-desc { font-size: 13px; color: #44403c; line-height: 1.6; max-width: 95%; margin: 0 auto; }
 
     .section-card {
-      background-color: var(--card-color);
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
-      padding: 18px 16px;
-      margin-bottom: 16px;
+      background-color: var(--card-color); border: 1px solid var(--border-color);
+      border-radius: 20px; padding: 18px 16px; margin-bottom: 16px;
       box-shadow: 0 6px 20px rgba(28, 25, 23, 0.04);
     }
-
     .section-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: #8a6204;
-      text-transform: uppercase;
-      letter-spacing: 0.9px;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #f0ece3;
+      font-size: 14px; font-weight: 700; color: #8a6204; text-transform: uppercase;
+      letter-spacing: 0.9px; margin-bottom: 14px; display: flex; align-items: center;
+      justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid #f0ece3;
     }
-
-    .section-title span:first-child {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .section-title span:first-child { display: inline-flex; align-items: center; gap: 8px; }
     .section-title span:first-child::before {
-      content: "";
-      width: 4px;
-      height: 16px;
-      border-radius: 4px;
+      content: ""; width: 4px; height: 16px; border-radius: 4px;
       background: linear-gradient(180deg, var(--gold-light), var(--gold-color));
     }
-
-    .section-hint {
-      font-size: 11px;
-      font-weight: 500;
-      text-transform: none;
-      letter-spacing: 0;
-      color: #78716c;
-    }
+    .section-hint { font-size: 11px; font-weight: 500; text-transform: none; letter-spacing: 0; color: #78716c; }
 
     .price-row, .pkg-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 13px 14px;
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      margin-bottom: 10px;
-      background: #fcfbf8;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 14px; border: 1px solid var(--border-color); border-radius: 14px;
+      margin-bottom: 10px; background: #fcfbf8; cursor: pointer; transition: all 0.2s ease;
     }
-
     .price-row:last-child, .pkg-row:last-child { margin-bottom: 0; }
-    .price-row:hover, .pkg-row:hover {
-      border-color: var(--gold-color);
-      background: #fffbeb;
-      transform: translateY(-1px);
-    }
-
+    .price-row:hover, .pkg-row:hover { border-color: var(--gold-color); background: #fffbeb; transform: translateY(-1px); }
     .price-row.selected, .pkg-row.selected {
-      border-color: var(--gold-color);
-      background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);
+      border-color: var(--gold-color); background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);
       box-shadow: 0 4px 14px rgba(184, 134, 11, 0.16);
     }
 
@@ -184,149 +92,114 @@
     .item-price { font-weight: 700; font-size: 15.5px; color: #8a6204; text-align: right; }
 
     .btn-mini-wa {
-      display: inline-block;
-      margin-top: 5px;
-      font-size: 11.5px;
-      background: linear-gradient(135deg, #eab308, #ca8a04);
-      color: #ffffff;
-      padding: 4px 13px;
-      border-radius: 999px;
-      font-weight: 700;
-      text-decoration: none;
+      display: inline-block; margin-top: 5px; font-size: 11.5px;
+      background: linear-gradient(135deg, #eab308, #ca8a04); color: #ffffff;
+      padding: 4px 13px; border-radius: 999px; font-weight: 700; border: none; cursor: pointer;
       box-shadow: 0 2px 8px rgba(202, 138, 4, 0.25);
     }
 
     .facilities-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
-
     .facility-item {
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 11px 12px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-color);
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      background: #fcfbf8;
+      border: 1px solid var(--border-color); border-radius: 12px; padding: 11px 12px;
+      font-size: 13px; font-weight: 600; color: var(--text-color); display: flex;
+      align-items: center; gap: 9px; background: #fcfbf8;
     }
-
     .facility-check {
-      width: 20px; height: 20px; border-radius: 50%;
-      background: #fef3c7; border: 1px solid rgba(184, 134, 11, 0.4);
-      color: #8a6204; font-size: 11px; font-weight: 700;
-      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      width: 20px; height: 20px; border-radius: 50%; background: #fef3c7;
+      border: 1px solid rgba(184, 134, 11, 0.4); color: #8a6204; font-size: 11px;
+      font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
 
     .cat-tabs { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 10px; scrollbar-width: none; }
     .cat-tabs::-webkit-scrollbar { display: none; }
-
     .cat-tab {
       background: #f5f2eb; border: 1px solid var(--border-color); color: #44403c;
       padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
       white-space: nowrap; cursor: pointer;
     }
-
-    .cat-tab.active {
-      background: linear-gradient(135deg, #eab308, #ca8a04);
-      color: #ffffff; border-color: transparent; font-weight: 700;
-    }
+    .cat-tab.active { background: linear-gradient(135deg, #eab308, #ca8a04); color: #ffffff; border-color: transparent; font-weight: 700; }
 
     .gallery-scroll { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: none; }
     .gallery-scroll::-webkit-scrollbar { display: none; }
-
-    .gallery-card {
-      flex: 0 0 84%; scroll-snap-align: start; border: 1px solid var(--border-color);
-      border-radius: 16px; overflow: hidden; background: #ffffff; cursor: zoom-in;
-    }
-
+    .gallery-card { flex: 0 0 84%; scroll-snap-align: start; border: 1px solid var(--border-color); border-radius: 16px; overflow: hidden; background: #ffffff; cursor: zoom-in; }
     .gallery-card img { width: 100%; height: 220px; object-fit: cover; display: block; }
-    .gallery-cap {
-      padding: 10px 12px; font-size: 12px; color: var(--text-color);
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #fffdf9;
-    }
+    .gallery-cap { padding: 10px 12px; font-size: 12px; color: var(--text-color); display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #fffdf9; }
+    .gallery-badge { font-size: 10.5px; font-weight: 700; color: #8a6204; background: #fef3c7; border: 1px solid rgba(184, 134, 11, 0.35); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+    .empty-gallery { font-size: 13px; color: #78716c; padding: 24px 16px; text-align: center; width: 100%; border: 1px dashed #d6cfc2; border-radius: 14px; background: #fcfbf8; }
 
-    .gallery-badge {
-      font-size: 10.5px; font-weight: 700; color: #8a6204; background: #fef3c7;
-      border: 1px solid rgba(184, 134, 11, 0.35); padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 14, 12, 0.72); backdrop-filter: blur(5px);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 10000;
     }
-
-    .empty-gallery {
-      font-size: 13px; color: #78716c; padding: 24px 16px; text-align: center;
-      width: 100%; border: 1px dashed #d6cfc2; border-radius: 14px; background: #fcfbf8;
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 440px; background: #fffdf9; border: 2px solid rgba(184, 134, 11, 0.45);
+      border-radius: 20px; padding: 20px 18px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
     }
+    .modal-title { font-size: 16px; font-weight: 700; color: #8a6204; margin-bottom: 4px; }
+    .modal-sub { font-size: 12.5px; color: #57534e; margin-bottom: 14px; }
+    .modal-actions { display: flex; gap: 8px; margin-top: 12px; }
 
     .lightbox-modal {
       position: fixed; inset: 0; background: rgba(15, 14, 12, 0.9); backdrop-filter: blur(6px);
-      display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px; z-index: 10000;
+      display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px; z-index: 10001;
     }
     .lightbox-modal.open { display: flex; }
     .lightbox-modal img { max-width: 100%; max-height: 75vh; border-radius: 14px; border: 2px solid #f6dc88; }
     .lightbox-caption { margin-top: 12px; font-size: 13px; color: #fef3c7; text-align: center; }
-    .lightbox-close {
-      margin-top: 14px; background: #ffffff; border: none; color: #1f1d1a;
-      font-weight: 700; padding: 9px 22px; border-radius: 999px; font-size: 12px; cursor: pointer;
-    }
+    .lightbox-close { margin-top: 14px; background: #ffffff; border: none; color: #1f1d1a; font-weight: 700; padding: 9px 22px; border-radius: 999px; font-size: 12px; cursor: pointer; }
 
     .footer-note { text-align: center; font-size: 12px; color: #78716c; margin-top: 6px; margin-bottom: 12px; }
 
-    .floating-bar {
-      position: fixed; bottom: 0; left: 0; right: 0;
-      background: rgba(255, 253, 249, 0.92); backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border-color); padding: 12px 16px; z-index: 999;
-    }
+    .floating-bar { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(255, 253, 249, 0.92); backdrop-filter: blur(12px); border-top: 1px solid var(--border-color); padding: 12px 16px; z-index: 999; }
     .floating-inner { max-width: 500px; margin: 0 auto; display: flex; gap: 10px; }
-    .btn-wa-main {
-      flex: 1; background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%); color: #ffffff;
-      font-weight: 700; font-size: 14px; border: none; border-radius: 14px; padding: 13px 16px;
-      text-align: center; text-decoration: none; cursor: pointer;
-    }
-    .btn-admin-toggle {
-      background: #ffffff; border: 1px solid var(--border-color); color: #8a6204;
-      border-radius: 14px; padding: 0 15px; font-size: 18px; cursor: pointer;
-    }
+    .btn-wa-main { flex: 1; background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%); color: #ffffff; font-weight: 700; font-size: 14px; border: none; border-radius: 14px; padding: 13px 16px; text-align: center; cursor: pointer; }
+    .btn-admin-toggle { background: #ffffff; border: 1px solid var(--border-color); color: #8a6204; border-radius: 14px; padding: 0 15px; font-size: 18px; cursor: pointer; }
 
     #admin-panel { display: none; border: 2px solid rgba(184, 134, 11, 0.45); background: #fffdf9; }
     #admin-panel.open { display: block; }
     .form-group { margin-bottom: 11px; }
     .form-group label { display: block; font-size: 12px; font-weight: 700; color: #57534e; margin-bottom: 5px; }
-    input, textarea, select {
-      width: 100%; background: #ffffff; border: 1px solid #d6cfc2; color: #1f1d1a;
-      padding: 10px 12px; border-radius: 11px; font-family: inherit; font-size: 13px;
-    }
+    input, textarea, select { width: 100%; background: #ffffff; border: 1px solid #d6cfc2; color: #1f1d1a; padding: 10px 12px; border-radius: 11px; font-family: inherit; font-size: 13px; }
     input[type="color"] { height: 42px; padding: 3px; cursor: pointer; }
-    .btn {
-      background: linear-gradient(135deg, #eab308, #ca8a04); color: #ffffff; border: none;
-      padding: 11px 14px; border-radius: 11px; font-weight: 700; font-size: 13px; cursor: pointer; width: 100%;
-    }
+    .btn { background: linear-gradient(135deg, #eab308, #ca8a04); color: #ffffff; border: none; padding: 11px 14px; border-radius: 11px; font-weight: 700; font-size: 13px; cursor: pointer; width: 100%; }
     .btn-secondary { background: #f5f2eb; color: #1f1d1a; border: 1px solid #d6cfc2; }
     .btn-danger { background: #dc2626; color: #ffffff; padding: 7px 11px; font-size: 11.5px; width: auto; border-radius: 9px; }
     .btn-save-sm { background: #16a34a; color: #ffffff; padding: 7px 11px; font-size: 11.5px; width: auto; border-radius: 9px; }
-    .admin-row {
-      display: flex; gap: 6px; align-items: center; margin-bottom: 8px;
-      background: #f9f7f2; padding: 8px; border-radius: 12px; border: 1px solid var(--border-color);
-    }
+    .admin-row { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; background: #f9f7f2; padding: 8px; border-radius: 12px; border: 1px solid var(--border-color); }
     .color-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .status-msg {
-      font-size: 12px; margin-top: 8px; padding: 10px; border-radius: 10px;
-      background: #fef3c7; border: 1px solid rgba(184, 134, 11, 0.45); color: #78350f; display: none; font-weight: 600;
-    }
-    .toast-banner {
-      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
-      background: #1f1d1a; border: 1px solid #f6dc88; color: #fef3c7;
-      padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700;
-      z-index: 9999; display: none; max-width: 90%; text-align: center;
-    }
+    .status-msg { font-size: 12px; margin-top: 8px; padding: 10px; border-radius: 10px; background: #fef3c7; border: 1px solid rgba(184, 134, 11, 0.45); color: #78350f; display: none; font-weight: 600; }
+    .toast-banner { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: #1f1d1a; border: 1px solid #f6dc88; color: #fef3c7; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; z-index: 9999; display: none; max-width: 90%; text-align: center; }
     .toast-banner.error { background: #7f1d1d; border-color: #fca5a5; color: #fef2f2; }
     .divider { border: 0; border-top: 1px solid var(--border-color); margin: 18px 0; }
-    .stats-box {
-      background: linear-gradient(145deg, #fffbeb, #fef3c7); border: 1px solid rgba(184, 134, 11, 0.4);
-      border-radius: 14px; padding: 14px; text-align: center; margin-bottom: 16px;
-    }
+    .stats-box { background: linear-gradient(145deg, #fffbeb, #fef3c7); border: 1px solid rgba(184, 134, 11, 0.4); border-radius: 14px; padding: 14px; text-align: center; margin-bottom: 16px; }
   </style>
 </head>
 <body>
   <div id="toast" class="toast-banner"></div>
+
+  <div id="booking-modal" class="modal-backdrop" onclick="if(event.target===this)closeBookingModal()">
+    <div class="modal-card">
+      <div class="modal-title">Konfirmasi Pemesanan</div>
+      <div id="modal-selected-info" class="modal-sub">Pilihan: Tanya Ketersediaan Unit</div>
+      <div class="form-group">
+        <label for="guest-name">Nama Tamu</label>
+        <input type="text" id="guest-name" placeholder="Contoh: Budi / Tamu Baru">
+      </div>
+      <div class="form-group">
+        <label for="guest-checkin">Jam Rencana Check-in</label>
+        <input type="text" id="guest-checkin" placeholder="Contoh: Hari ini 19.00 WIB">
+      </div>
+      <div class="form-group">
+        <label for="guest-note">Catatan / Repeat Guest (Opsional)</label>
+        <input type="text" id="guest-note" placeholder="Contoh: Check-in ke-2 / Minta unit bersih">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" onclick="closeBookingModal()">Batal</button>
+        <button type="button" class="btn" onclick="submitBookingToWa()">Kirim ke WhatsApp</button>
+      </div>
+    </div>
+  </div>
 
   <div id="lightbox" class="lightbox-modal" onclick="closeLightbox()">
     <img id="lightbox-img" src="" alt="Preview Foto">
@@ -344,18 +217,12 @@
     </div>
 
     <div class="section-card">
-      <div class="section-title">
-        <span>Price List</span>
-        <span class="section-hint">Ketuk untuk pilih</span>
-      </div>
+      <div class="section-title"><span>Price List</span><span class="section-hint">Ketuk untuk pilih</span></div>
       <div id="price-list"></div>
     </div>
 
     <div class="section-card">
-      <div class="section-title">
-        <span>Paket Hemat</span>
-        <span class="section-hint">Ketuk untuk pilih</span>
-      </div>
+      <div class="section-title"><span>Paket Hemat</span><span class="section-hint">Ketuk untuk pilih</span></div>
       <div id="package-list"></div>
     </div>
 
@@ -365,10 +232,7 @@
     </div>
 
     <div class="section-card">
-      <div class="section-title">
-        <span id="gallery-section-title">Galeri Foto</span>
-        <span class="section-hint">Geser / ketuk foto</span>
-      </div>
+      <div class="section-title"><span id="gallery-section-title">Galeri Foto</span><span class="section-hint">Geser / ketuk foto</span></div>
       <div class="cat-tabs" id="gallery-tabs"></div>
       <div class="gallery-scroll" id="gallery-list"></div>
     </div>
@@ -479,7 +343,7 @@
 
   <div class="floating-bar">
     <div class="floating-inner">
-      <a id="main-wa-btn" class="btn-wa-main" href="https://wa.me/6281283309050?text=Halo%20Admin,%20saya%20ingin%20pesan%20unit%20Saladin%20Mansion%20Tower%20A" target="_blank">Fast Respon WhatsApp</a>
+      <button type="button" id="main-wa-btn" class="btn-wa-main" onclick="openBookingModal()">Fast Respon WhatsApp</button>
       <button type="button" class="btn-admin-toggle" id="btn-toggle-admin" title="Pengaturan Admin">⚙️</button>
     </div>
   </div>
@@ -506,23 +370,15 @@
         description: "City View ITC Depok, dekat Stasiun Depok Baru, Margocity, D'Mall, Pesona Square, ITC Depok.",
         whatsapp_number: '6281283309050',
         gallery_title: 'Galeri Foto',
-        bg_color: '#faf7f2',
-        gold_color: '#b8860b',
-        gold_light_color: '#d9a726',
-        card_color: '#ffffff',
-        border_color: '#e7e1d5',
-        text_color: '#1f1d1a',
+        bg_color: '#faf7f2', gold_color: '#b8860b', gold_light_color: '#d9a726',
+        card_color: '#ffffff', border_color: '#e7e1d5', text_color: '#1f1d1a',
         font_family: 'Plus Jakarta Sans'
       },
       prices: [
-        { id: 'd1', duration: '2 Jam', price: 60000 },
-        { id: 'd2', duration: '3 Jam', price: 70000 },
-        { id: 'd3', duration: '4 Jam', price: 85000 },
-        { id: 'd4', duration: '5 Jam', price: 110000 },
-        { id: 'd5', duration: '6 Jam', price: 130000 },
-        { id: 'd6', duration: '7 Jam', price: 150000 },
-        { id: 'd7', duration: '12 Jam', price: 200000 },
-        { id: 'd8', duration: 'Fullday', price: 250000 }
+        { id: 'd1', duration: '2 Jam', price: 60000 }, { id: 'd2', duration: '3 Jam', price: 70000 },
+        { id: 'd3', duration: '4 Jam', price: 85000 }, { id: 'd4', duration: '5 Jam', price: 110000 },
+        { id: 'd5', duration: '6 Jam', price: 130000 }, { id: 'd6', duration: '7 Jam', price: 150000 },
+        { id: 'd7', duration: '12 Jam', price: 200000 }, { id: 'd8', duration: 'Fullday', price: 250000 }
       ],
       packages: [
         { id: 'pk1', name: 'Morning', time_range: '06.00-12.00', price: 120000 },
@@ -530,14 +386,9 @@
         { id: 'pk3', name: '1 Minggu', time_range: '7 x 24 Jam', price: 950000 }
       ],
       facilities: [
-        { id: 'f1', name: 'TV Digital' },
-        { id: 'f2', name: 'Akses Netflix' },
-        { id: 'f3', name: 'AC Dingin' },
-        { id: 'f4', name: 'Kamar Mandi' },
-        { id: 'f5', name: 'Hair Dryer' },
-        { id: 'f6', name: 'Air Mineral' },
-        { id: 'f7', name: 'Panci Listrik' },
-        { id: 'f8', name: 'Stella Matic Harum' }
+        { id: 'f1', name: 'TV Digital' }, { id: 'f2', name: 'Akses Netflix' }, { id: 'f3', name: 'AC Dingin' },
+        { id: 'f4', name: 'Kamar Mandi' }, { id: 'f5', name: 'Hair Dryer' }, { id: 'f6', name: 'Air Mineral' },
+        { id: 'f7', name: 'Panci Listrik' }, { id: 'f8', name: 'Stella Matic Harum' }
       ],
       categories: [...DEFAULT_CATEGORIES],
       gallery: [],
@@ -557,6 +408,39 @@
     }
     function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
 
+    function openBookingModal(label = null, price = null) {
+      if (label !== null && price !== null) {
+        state.selectedBooking = { label, price: Number(price) };
+        updateMainWaButton();
+      }
+      const infoEl = document.getElementById('modal-selected-info');
+      infoEl.textContent = state.selectedBooking
+        ? `Pilihan: ${state.selectedBooking.label} (${formatRp(state.selectedBooking.price)})`
+        : 'Pilihan: Tanya Ketersediaan Unit';
+      document.getElementById('booking-modal').classList.add('open');
+    }
+    function closeBookingModal() { document.getElementById('booking-modal').classList.remove('open'); }
+
+    function submitBookingToWa() {
+      const name = document.getElementById('guest-name').value.trim() || '-';
+      const checkin = document.getElementById('guest-checkin').value.trim() || '-';
+      const note = document.getElementById('guest-note').value.trim() || '-';
+      const pilih = state.selectedBooking
+        ? `${state.selectedBooking.label} (${formatRp(state.selectedBooking.price)})`
+        : 'Cek ketersediaan unit';
+
+      const msg = [
+        `Halo Admin ${state.settings.site_name}, saya ingin pesan unit:`,
+        `• Pilihan: ${pilih}`,
+        `• Nama Tamu: ${name}`,
+        `• Rencana Check-in: ${checkin}`,
+        `• Catatan / Repeat Guest: ${note}`
+      ].join('\n');
+
+      window.open(buildWaLink(msg), '_blank', 'noopener');
+      closeBookingModal();
+    }
+
     function notify(msg, isError = false, boxId = null) {
       const toast = document.getElementById('toast');
       toast.textContent = msg;
@@ -564,26 +448,18 @@
       toast.style.display = 'block';
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 3500);
-
       if (boxId) {
         const el = document.getElementById(boxId);
-        if (el) {
-          el.textContent = msg;
-          el.style.display = 'block';
-          setTimeout(() => { el.style.display = 'none'; }, 4500);
-        }
+        if (el) { el.textContent = msg; el.style.display = 'block'; setTimeout(() => { el.style.display = 'none'; }, 4500); }
       }
     }
 
     function applyTheme() {
       const s = state.settings;
       const r = document.documentElement.style;
-      r.setProperty('--bg-color', s.bg_color || '#faf7f2');
-      r.setProperty('--gold-color', s.gold_color || '#b8860b');
-      r.setProperty('--gold-light', s.gold_light_color || '#d9a726');
-      r.setProperty('--card-color', s.card_color || '#ffffff');
-      r.setProperty('--border-color', s.border_color || '#e7e1d5');
-      r.setProperty('--text-color', s.text_color || '#1f1d1a');
+      r.setProperty('--bg-color', s.bg_color || '#faf7f2'); r.setProperty('--gold-color', s.gold_color || '#b8860b');
+      r.setProperty('--gold-light', s.gold_light_color || '#d9a726'); r.setProperty('--card-color', s.card_color || '#ffffff');
+      r.setProperty('--border-color', s.border_color || '#e7e1d5'); r.setProperty('--text-color', s.text_color || '#1f1d1a');
       r.setProperty('--font-main', `'${s.font_family || 'Plus Jakarta Sans'}', sans-serif`);
       document.getElementById('page-title').textContent = s.site_name;
       document.getElementById('site-name').textContent = s.site_name;
@@ -595,13 +471,9 @@
 
     function updateMainWaButton() {
       const btn = document.getElementById('main-wa-btn');
-      if (state.selectedBooking) {
-        btn.textContent = `Pesan: ${state.selectedBooking.label} (${formatRp(state.selectedBooking.price)})`;
-        btn.href = buildWaLink(`Halo Admin ${state.settings.site_name}, saya ingin memesan:\n• Pilihan: ${state.selectedBooking.label}\n• Harga: ${formatRp(state.selectedBooking.price)}\nApakah unit tersedia?`);
-      } else {
-        btn.textContent = 'Fast Respon WhatsApp';
-        btn.href = buildWaLink(`Halo Admin ${state.settings.site_name}, saya ingin menanyakan ketersediaan unit.`);
-      }
+      btn.textContent = state.selectedBooking
+        ? `Pesan: ${state.selectedBooking.label} (${formatRp(state.selectedBooking.price)})`
+        : 'Fast Respon WhatsApp';
     }
 
     function renderGalleryTabs() {
@@ -610,7 +482,6 @@
       document.getElementById('gallery-tabs').innerHTML = tabNames.map(cat =>
         `<button type="button" class="cat-tab ${state.selectedCat === cat ? 'active' : ''}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`
       ).join('');
-
       const uploadSelect = document.getElementById('upload-cat');
       if (uploadSelect) {
         const prevVal = uploadSelect.value;
@@ -621,20 +492,18 @@
 
     function renderPublic() {
       applyTheme();
-      document.getElementById('price-list').innerHTML = state.prices.map(p => {
-        const msg = `Halo Admin ${state.settings.site_name}, saya ingin pesan sewa durasi ${p.duration} (${formatRp(p.price)}).`;
-        return `<div class="price-row" data-label="${escapeHtml(p.duration)}" data-price="${p.price}">
+      document.getElementById('price-list').innerHTML = state.prices.map(p =>
+        `<div class="price-row" data-label="${escapeHtml(p.duration)}" data-price="${p.price}">
           <div><div class="item-main">${escapeHtml(p.duration)}</div><div class="item-sub">Ready Harian</div></div>
-          <div class="item-price"><div>${formatRp(p.price)}</div><a class="btn-mini-wa" href="${buildWaLink(msg)}" target="_blank">Pesan</a></div>
-        </div>`;
-      }).join('');
+          <div class="item-price"><div>${formatRp(p.price)}</div><button type="button" class="btn-mini-wa" onclick="event.stopPropagation();openBookingModal('${escapeJs(p.duration)}', ${Number(p.price)})">Pesan</button></div>
+        </div>`
+      ).join('');
 
       document.getElementById('package-list').innerHTML = state.packages.map(pkg => {
         const label = `Paket ${pkg.name} (${pkg.time_range})`;
-        const msg = `Halo Admin ${state.settings.site_name}, saya ingin pesan ${label} dengan harga ${formatRp(pkg.price)}.`;
         return `<div class="pkg-row" data-label="${escapeHtml(label)}" data-price="${pkg.price}">
           <div><div class="item-main">Paket ${escapeHtml(pkg.name)}</div><div class="item-sub">🕒 ${escapeHtml(pkg.time_range)}</div></div>
-          <div class="item-price"><div>${formatRp(pkg.price)}</div><a class="btn-mini-wa" href="${buildWaLink(msg)}" target="_blank">Pesan</a></div>
+          <div class="item-price"><div>${formatRp(pkg.price)}</div><button type="button" class="btn-mini-wa" onclick="event.stopPropagation();openBookingModal('${escapeJs(label)}', ${Number(pkg.price)})">Pesan</button></div>
         </div>`;
       }).join('');
 
@@ -649,10 +518,7 @@
     function renderGallery() {
       const gEl = document.getElementById('gallery-list');
       const items = state.selectedCat === 'Semua' ? state.gallery : state.gallery.filter(g => g.category === state.selectedCat);
-      if (!items.length) {
-        gEl.innerHTML = `<div class="empty-gallery">Belum ada foto untuk kategori ini.</div>`;
-        return;
-      }
+      if (!items.length) { gEl.innerHTML = `<div class="empty-gallery">Belum ada foto untuk kategori ini.</div>`; return; }
       gEl.innerHTML = items.map(g => {
         const capText = g.caption || g.category;
         return `<div class="gallery-card" onclick="openLightbox('${escapeJs(g.image_url)}', '${escapeJs(capText)} (${escapeJs(g.category)})')">
@@ -667,7 +533,6 @@
       panel.classList.toggle('open');
       if (panel.classList.contains('open')) panel.scrollIntoView({ behavior: 'smooth' });
     }
-
     document.getElementById('btn-toggle-admin').addEventListener('click', toggleAdmin);
     document.getElementById('btn-close-admin').addEventListener('click', toggleAdmin);
 
@@ -686,8 +551,7 @@
       const tab = e.target.closest('.cat-tab');
       if (!tab) return;
       state.selectedCat = tab.dataset.cat;
-      renderGalleryTabs();
-      renderGallery();
+      renderGalleryTabs(); renderGallery();
     });
 
     async function loadAllData() {
@@ -707,8 +571,7 @@
         if (fRes.data && fRes.data.length) state.facilities = fRes.data;
         if (!cRes.error && cRes.data && cRes.data.length) state.categories = cRes.data;
         if (gRes.data) state.gallery = gRes.data;
-        renderPublic();
-        populateAdminFields();
+        renderPublic(); populateAdminFields();
       } catch (e) { console.error(e); }
     }
 
@@ -734,19 +597,17 @@
 
     document.getElementById('btn-login').addEventListener('click', async () => {
       if (!sb) return notify('Koneksi database belum siap.', true, 'auth-status');
-      const email = document.getElementById('admin-email').value.trim();
-      const password = document.getElementById('admin-pass').value;
-      const { error } = await sb.auth.signInWithPassword({ email, password });
+      const { error } = await sb.auth.signInWithPassword({
+        email: document.getElementById('admin-email').value.trim(),
+        password: document.getElementById('admin-pass').value
+      });
       if (error) return notify('Login gagal: ' + error.message, true, 'auth-status');
-      notify('Login berhasil!');
-      await checkSession();
-      await trackVisitor();
+      notify('Login berhasil!'); await checkSession(); await trackVisitor();
     });
 
     document.getElementById('btn-logout').addEventListener('click', async () => {
       if (sb) await sb.auth.signOut();
-      notify('Berhasil logout.');
-      await checkSession();
+      notify('Berhasil logout.'); await checkSession();
     });
 
     function populateAdminFields() {
@@ -803,8 +664,7 @@
 
     document.getElementById('btn-save-settings').addEventListener('click', async () => {
       const payload = {
-        id: 1,
-        site_name: document.getElementById('edit-site-name').value.trim(),
+        id: 1, site_name: document.getElementById('edit-site-name').value.trim(),
         site_title: document.getElementById('edit-site-name').value.trim(),
         tagline: document.getElementById('edit-tagline').value.trim(),
         description: document.getElementById('edit-desc').value.trim(),
@@ -835,13 +695,10 @@
     });
 
     window.updatePrice = async (id) => {
-      const duration = document.getElementById(`p-dur-${id}`).value.trim();
-      const price = Number(document.getElementById(`p-val-${id}`).value);
-      const { error } = await sb.from('price_items').update({ duration, price }).eq('id', Number(id));
+      const { error } = await sb.from('price_items').update({ duration: document.getElementById(`p-dur-${id}`).value.trim(), price: Number(document.getElementById(`p-val-${id}`).value) }).eq('id', Number(id));
       if (error) return notify('Gagal menyimpan harga: ' + error.message, true, 'price-status');
       notify('Harga disimpan!', false, 'price-status'); await loadAllData();
     };
-
     window.deletePrice = async (id) => {
       const { error } = await sb.from('price_items').delete().eq('id', Number(id));
       if (error) return notify('Gagal menghapus harga: ' + error.message, true, 'price-status');
@@ -860,14 +717,10 @@
     });
 
     window.updatePackage = async (id) => {
-      const name = document.getElementById(`pkg-name-${id}`).value.trim();
-      const time_range = document.getElementById(`pkg-time-${id}`).value.trim();
-      const price = Number(document.getElementById(`pkg-val-${id}`).value);
-      const { error } = await sb.from('packages').update({ name, time_range, price }).eq('id', Number(id));
+      const { error } = await sb.from('packages').update({ name: document.getElementById(`pkg-name-${id}`).value.trim(), time_range: document.getElementById(`pkg-time-${id}`).value.trim(), price: Number(document.getElementById(`pkg-val-${id}`).value) }).eq('id', Number(id));
       if (error) return notify('Gagal menyimpan paket: ' + error.message, true, 'pkg-status');
       notify('Paket disimpan!', false, 'pkg-status'); await loadAllData();
     };
-
     window.deletePackage = async (id) => {
       const { error } = await sb.from('packages').delete().eq('id', Number(id));
       if (error) return notify('Gagal menghapus paket: ' + error.message, true, 'pkg-status');
@@ -884,12 +737,10 @@
     });
 
     window.updateFacility = async (id) => {
-      const name = document.getElementById(`fac-name-${id}`).value.trim();
-      const { error } = await sb.from('facilities').update({ name }).eq('id', Number(id));
+      const { error } = await sb.from('facilities').update({ name: document.getElementById(`fac-name-${id}`).value.trim() }).eq('id', Number(id));
       if (error) return notify('Gagal menyimpan fasilitas: ' + error.message, true, 'fac-status');
       notify('Fasilitas disimpan!', false, 'fac-status'); await loadAllData();
     };
-
     window.deleteFacility = async (id) => {
       const { error } = await sb.from('facilities').delete().eq('id', Number(id));
       if (error) return notify('Gagal menghapus fasilitas: ' + error.message, true, 'fac-status');
