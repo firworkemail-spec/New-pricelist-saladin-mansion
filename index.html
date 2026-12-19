@@ -39,7 +39,6 @@
       padding: 18px 16px;
     }
 
-    /* Header Cerah & Hangat */
     .header-card {
       position: relative;
       overflow: hidden;
@@ -109,7 +108,6 @@
       margin: 0 auto;
     }
 
-    /* Section Card */
     .section-card {
       background-color: var(--card-color);
       border: 1px solid var(--border-color);
@@ -155,7 +153,6 @@
       color: #78716c;
     }
 
-    /* Kartu Harga & Paket */
     .price-row, .pkg-row {
       display: flex;
       align-items: center;
@@ -170,7 +167,6 @@
     }
 
     .price-row:last-child, .pkg-row:last-child { margin-bottom: 0; }
-
     .price-row:hover, .pkg-row:hover {
       border-color: var(--gold-color);
       background: #fffbeb;
@@ -183,24 +179,9 @@
       box-shadow: 0 4px 14px rgba(184, 134, 11, 0.16);
     }
 
-    .item-main {
-      font-weight: 700;
-      font-size: 14.5px;
-      color: var(--text-color);
-    }
-
-    .item-sub {
-      font-size: 12px;
-      color: #78716c;
-      margin-top: 2px;
-    }
-
-    .item-price {
-      font-weight: 700;
-      font-size: 15.5px;
-      color: #8a6204;
-      text-align: right;
-    }
+    .item-main { font-weight: 700; font-size: 14.5px; color: var(--text-color); }
+    .item-sub { font-size: 12px; color: #78716c; margin-top: 2px; }
+    .item-price { font-weight: 700; font-size: 15.5px; color: #8a6204; text-align: right; }
 
     .btn-mini-wa {
       display: inline-block;
@@ -213,17 +194,9 @@
       font-weight: 700;
       text-decoration: none;
       box-shadow: 0 2px 8px rgba(202, 138, 4, 0.25);
-      transition: transform 0.15s ease;
     }
 
-    .btn-mini-wa:active { transform: scale(0.96); }
-
-    /* Fasilitas */
-    .facilities-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
-    }
+    .facilities-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
 
     .facility-item {
       border: 1px solid var(--border-color);
@@ -239,344 +212,122 @@
     }
 
     .facility-check {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: #fef3c7;
-      border: 1px solid rgba(184, 134, 11, 0.4);
-      color: #8a6204;
-      font-size: 11px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      width: 20px; height: 20px; border-radius: 50%;
+      background: #fef3c7; border: 1px solid rgba(184, 134, 11, 0.4);
+      color: #8a6204; font-size: 11px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
 
-    /* Galeri & Tabs */
-    .cat-tabs {
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      padding-bottom: 10px;
-      margin-bottom: 10px;
-      scrollbar-width: none;
-    }
+    .cat-tabs { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 10px; scrollbar-width: none; }
     .cat-tabs::-webkit-scrollbar { display: none; }
 
     .cat-tab {
-      background: #f5f2eb;
-      border: 1px solid var(--border-color);
-      color: #44403c;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .cat-tab:hover {
-      border-color: var(--gold-color);
-      color: #8a6204;
+      background: #f5f2eb; border: 1px solid var(--border-color); color: #44403c;
+      padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      white-space: nowrap; cursor: pointer;
     }
 
     .cat-tab.active {
       background: linear-gradient(135deg, #eab308, #ca8a04);
-      color: #ffffff;
-      border-color: transparent;
-      font-weight: 700;
-      box-shadow: 0 3px 10px rgba(202, 138, 4, 0.25);
+      color: #ffffff; border-color: transparent; font-weight: 700;
     }
 
-    .gallery-scroll {
-      display: flex;
-      gap: 12px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      padding-bottom: 6px;
-      scrollbar-width: none;
-    }
+    .gallery-scroll { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: none; }
     .gallery-scroll::-webkit-scrollbar { display: none; }
 
     .gallery-card {
-      flex: 0 0 84%;
-      scroll-snap-align: start;
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      overflow: hidden;
-      background: #ffffff;
-      cursor: zoom-in;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
-      transition: border-color 0.2s ease;
+      flex: 0 0 84%; scroll-snap-align: start; border: 1px solid var(--border-color);
+      border-radius: 16px; overflow: hidden; background: #ffffff; cursor: zoom-in;
     }
 
-    .gallery-card:hover {
-      border-color: var(--gold-color);
-    }
-
-    .gallery-card img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      display: block;
-    }
-
+    .gallery-card img { width: 100%; height: 220px; object-fit: cover; display: block; }
     .gallery-cap {
-      padding: 10px 12px;
-      font-size: 12px;
-      color: var(--text-color);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      background: #fffdf9;
+      padding: 10px 12px; font-size: 12px; color: var(--text-color);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #fffdf9;
     }
 
     .gallery-badge {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #8a6204;
-      background: #fef3c7;
-      border: 1px solid rgba(184, 134, 11, 0.35);
-      padding: 3px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
+      font-size: 10.5px; font-weight: 700; color: #8a6204; background: #fef3c7;
+      border: 1px solid rgba(184, 134, 11, 0.35); padding: 3px 9px; border-radius: 999px; white-space: nowrap;
     }
 
     .empty-gallery {
-      font-size: 13px;
-      color: #78716c;
-      padding: 24px 16px;
-      text-align: center;
-      width: 100%;
-      border: 1px dashed #d6cfc2;
-      border-radius: 14px;
-      background: #fcfbf8;
+      font-size: 13px; color: #78716c; padding: 24px 16px; text-align: center;
+      width: 100%; border: 1px dashed #d6cfc2; border-radius: 14px; background: #fcfbf8;
     }
 
-    /* Lightbox Preview Foto */
     .lightbox-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 14, 12, 0.9);
-      backdrop-filter: blur(6px);
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 10000;
+      position: fixed; inset: 0; background: rgba(15, 14, 12, 0.9); backdrop-filter: blur(6px);
+      display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px; z-index: 10000;
     }
     .lightbox-modal.open { display: flex; }
-    .lightbox-modal img {
-      max-width: 100%;
-      max-height: 75vh;
-      border-radius: 14px;
-      border: 2px solid #f6dc88;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
-    }
-    .lightbox-caption {
-      margin-top: 12px;
-      font-size: 13px;
-      color: #fef3c7;
-      text-align: center;
-    }
+    .lightbox-modal img { max-width: 100%; max-height: 75vh; border-radius: 14px; border: 2px solid #f6dc88; }
+    .lightbox-caption { margin-top: 12px; font-size: 13px; color: #fef3c7; text-align: center; }
     .lightbox-close {
-      margin-top: 14px;
-      background: #ffffff;
-      border: none;
-      color: #1f1d1a;
-      font-weight: 700;
-      padding: 9px 22px;
-      border-radius: 999px;
-      font-size: 12px;
-      cursor: pointer;
+      margin-top: 14px; background: #ffffff; border: none; color: #1f1d1a;
+      font-weight: 700; padding: 9px 22px; border-radius: 999px; font-size: 12px; cursor: pointer;
     }
 
-    /* Footer Note */
-    .footer-note {
-      text-align: center;
-      font-size: 12px;
-      color: #78716c;
-      margin-top: 6px;
-      margin-bottom: 12px;
-    }
+    .footer-note { text-align: center; font-size: 12px; color: #78716c; margin-top: 6px; margin-bottom: 12px; }
 
-    /* Floating Bottom Bar */
     .floating-bar {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      background: rgba(255, 253, 249, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border-color);
-      padding: 12px 16px;
-      z-index: 999;
-      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.06);
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(255, 253, 249, 0.92); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-color); padding: 12px 16px; z-index: 999;
     }
-
-    .floating-inner {
-      max-width: 500px;
-      margin: 0 auto;
-      display: flex;
-      gap: 10px;
-    }
-
+    .floating-inner { max-width: 500px; margin: 0 auto; display: flex; gap: 10px; }
     .btn-wa-main {
-      flex: 1;
-      background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 14px;
-      border: none;
-      border-radius: 14px;
-      padding: 13px 16px;
-      text-align: center;
-      text-decoration: none;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(202, 138, 4, 0.28);
-      transition: transform 0.15s ease;
+      flex: 1; background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%); color: #ffffff;
+      font-weight: 700; font-size: 14px; border: none; border-radius: 14px; padding: 13px 16px;
+      text-align: center; text-decoration: none; cursor: pointer;
     }
-
-    .btn-wa-main:active { transform: scale(0.98); }
-
     .btn-admin-toggle {
-      background: #ffffff;
-      border: 1px solid var(--border-color);
-      color: #8a6204;
-      border-radius: 14px;
-      padding: 0 15px;
-      font-size: 18px;
-      cursor: pointer;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      transition: all 0.2s ease;
+      background: #ffffff; border: 1px solid var(--border-color); color: #8a6204;
+      border-radius: 14px; padding: 0 15px; font-size: 18px; cursor: pointer;
     }
 
-    .btn-admin-toggle:hover {
-      border-color: var(--gold-color);
-      background: #fffbeb;
-    }
-
-    /* Panel Admin */
-    #admin-panel {
-      display: none;
-      border: 2px solid rgba(184, 134, 11, 0.45);
-      background: #fffdf9;
-    }
+    #admin-panel { display: none; border: 2px solid rgba(184, 134, 11, 0.45); background: #fffdf9; }
     #admin-panel.open { display: block; }
-
     .form-group { margin-bottom: 11px; }
-    .form-group label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: #57534e;
-      margin-bottom: 5px;
-    }
-
+    .form-group label { display: block; font-size: 12px; font-weight: 700; color: #57534e; margin-bottom: 5px; }
     input, textarea, select {
-      width: 100%;
-      background: #ffffff;
-      border: 1px solid #d6cfc2;
-      color: #1f1d1a;
-      padding: 10px 12px;
-      border-radius: 11px;
-      font-family: inherit;
-      font-size: 13px;
-      transition: border-color 0.2s ease;
+      width: 100%; background: #ffffff; border: 1px solid #d6cfc2; color: #1f1d1a;
+      padding: 10px 12px; border-radius: 11px; font-family: inherit; font-size: 13px;
     }
-
-    input:focus, textarea:focus, select:focus {
-      outline: none;
-      border-color: var(--gold-color);
-    }
-
     input[type="color"] { height: 42px; padding: 3px; cursor: pointer; }
-
     .btn {
-      background: linear-gradient(135deg, #eab308, #ca8a04);
-      color: #ffffff;
-      border: none;
-      padding: 11px 14px;
-      border-radius: 11px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      width: 100%;
+      background: linear-gradient(135deg, #eab308, #ca8a04); color: #ffffff; border: none;
+      padding: 11px 14px; border-radius: 11px; font-weight: 700; font-size: 13px; cursor: pointer; width: 100%;
     }
-
     .btn-secondary { background: #f5f2eb; color: #1f1d1a; border: 1px solid #d6cfc2; }
     .btn-danger { background: #dc2626; color: #ffffff; padding: 7px 11px; font-size: 11.5px; width: auto; border-radius: 9px; }
     .btn-save-sm { background: #16a34a; color: #ffffff; padding: 7px 11px; font-size: 11.5px; width: auto; border-radius: 9px; }
-
     .admin-row {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      margin-bottom: 8px;
-      background: #f9f7f2;
-      padding: 8px;
-      border-radius: 12px;
-      border: 1px solid var(--border-color);
+      display: flex; gap: 6px; align-items: center; margin-bottom: 8px;
+      background: #f9f7f2; padding: 8px; border-radius: 12px; border: 1px solid var(--border-color);
     }
-
     .color-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-
     .status-msg {
-      font-size: 12px;
-      margin-top: 8px;
-      padding: 10px;
-      border-radius: 10px;
-      background: #fef3c7;
-      border: 1px solid rgba(184, 134, 11, 0.45);
-      color: #78350f;
-      display: none;
-      font-weight: 600;
+      font-size: 12px; margin-top: 8px; padding: 10px; border-radius: 10px;
+      background: #fef3c7; border: 1px solid rgba(184, 134, 11, 0.45); color: #78350f; display: none; font-weight: 600;
     }
-
     .toast-banner {
-      position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #1f1d1a;
-      border: 1px solid #f6dc88;
-      color: #fef3c7;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      z-index: 9999;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.22);
-      display: none;
-      max-width: 90%;
-      text-align: center;
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+      background: #1f1d1a; border: 1px solid #f6dc88; color: #fef3c7;
+      padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      z-index: 9999; display: none; max-width: 90%; text-align: center;
     }
-
-    .toast-banner.error {
-      background: #7f1d1d;
-      border-color: #fca5a5;
-      color: #fef2f2;
-    }
-
+    .toast-banner.error { background: #7f1d1d; border-color: #fca5a5; color: #fef2f2; }
     .divider { border: 0; border-top: 1px solid var(--border-color); margin: 18px 0; }
-
     .stats-box {
-      background: linear-gradient(145deg, #fffbeb, #fef3c7);
-      border: 1px solid rgba(184, 134, 11, 0.4);
-      border-radius: 14px;
-      padding: 14px;
-      text-align: center;
-      margin-bottom: 16px;
+      background: linear-gradient(145deg, #fffbeb, #fef3c7); border: 1px solid rgba(184, 134, 11, 0.4);
+      border-radius: 14px; padding: 14px; text-align: center; margin-bottom: 16px;
     }
   </style>
 </head>
 <body>
   <div id="toast" class="toast-banner"></div>
 
-  <!-- Lightbox Preview Foto -->
   <div id="lightbox" class="lightbox-modal" onclick="closeLightbox()">
     <img id="lightbox-img" src="" alt="Preview Foto">
     <div id="lightbox-cap" class="lightbox-caption"></div>
@@ -585,16 +336,16 @@
 
   <div class="container">
     <div class="header-card">
-      <div class="badge-tower">✦ Tower A • Margonda Depok</div>
+      <div class="badge-tower">✦ Price Apartemen • Ready Harian</div>
       <h1 id="site-name">Saladin Mansion Margonda – Tower A</h1>
-      <p id="site-tagline">"ruang yang terawat dan nyaman"</p>
+      <p id="site-tagline">"Nyaman, Bersih, Privasi Aman"</p>
       <div class="gold-divider-sm"></div>
       <p id="site-desc">City View ITC Depok, dekat Stasiun Depok Baru, Margocity, D'Mall, Pesona Square, ITC Depok.</p>
     </div>
 
     <div class="section-card">
       <div class="section-title">
-        <span>Daftar Harga Sewa</span>
+        <span>Price List</span>
         <span class="section-hint">Ketuk untuk pilih</span>
       </div>
       <div id="price-list"></div>
@@ -602,16 +353,14 @@
 
     <div class="section-card">
       <div class="section-title">
-        <span>Paket Sewa</span>
+        <span>Paket Hemat</span>
         <span class="section-hint">Ketuk untuk pilih</span>
       </div>
       <div id="package-list"></div>
     </div>
 
     <div class="section-card">
-      <div class="section-title">
-        <span>Fasilitas Unit</span>
-      </div>
+      <div class="section-title"><span>Fasilitas Unit</span></div>
       <div class="facilities-grid" id="facility-list"></div>
     </div>
 
@@ -624,7 +373,7 @@
       <div class="gallery-scroll" id="gallery-list"></div>
     </div>
 
-    <div class="footer-note">Pemesanan cepat & konfirmasi ketersediaan langsung lewat WhatsApp</div>
+    <div class="footer-note">Fast Respon Telpon / WhatsApp • Pemesanan via Website</div>
 
     <div class="section-card" id="admin-panel">
       <div class="section-title">
@@ -678,21 +427,21 @@
         <div id="settings-status" class="status-msg"></div>
 
         <hr class="divider">
-        <h3 style="font-size:14px;color:#8a6204;margin-bottom:10px;">2. Kelola Daftar Harga Sewa</h3>
+        <h3 style="font-size:14px;color:#8a6204;margin-bottom:10px;">2. Kelola Price List</h3>
         <div id="admin-prices"></div>
         <div class="admin-row">
-          <input type="text" id="new-price-dur" placeholder="Durasi (mis: 2 Hari)">
+          <input type="text" id="new-price-dur" placeholder="Durasi (mis: 8 Jam)">
           <input type="number" id="new-price-val" placeholder="Harga">
           <button type="button" class="btn" style="width:auto;" id="btn-add-price">+ Tambah</button>
         </div>
         <div id="price-status" class="status-msg"></div>
 
         <hr class="divider">
-        <h3 style="font-size:14px;color:#8a6204;margin-bottom:10px;">3. Kelola Paket Sewa</h3>
+        <h3 style="font-size:14px;color:#8a6204;margin-bottom:10px;">3. Kelola Paket Hemat</h3>
         <div id="admin-packages"></div>
         <div class="admin-row" style="flex-wrap:wrap;">
           <input type="text" id="new-pkg-name" placeholder="Nama Paket" style="flex:1;">
-          <input type="text" id="new-pkg-time" placeholder="Jam (06.00–12.00)" style="flex:1;">
+          <input type="text" id="new-pkg-time" placeholder="Jam (06.00-12.00)" style="flex:1;">
           <input type="number" id="new-pkg-val" placeholder="Harga" style="width:110px;">
           <button type="button" class="btn" style="width:auto;" id="btn-add-pkg">+ Tambah</button>
         </div>
@@ -718,10 +467,7 @@
 
         <hr class="divider">
         <h3 style="font-size:14px;color:#8a6204;margin-bottom:10px;">6. Kelola Galeri Foto</h3>
-        <div class="form-group">
-          <label>Kategori Foto</label>
-          <select id="upload-cat"></select>
-        </div>
+        <div class="form-group"><label>Kategori Foto</label><select id="upload-cat"></select></div>
         <div class="form-group"><label>Keterangan Foto (Opsional)</label><input type="text" id="upload-caption" placeholder="Contoh: Tampak kasur & TV"></div>
         <div class="form-group"><label>Pilih Foto</label><input type="file" id="upload-file" accept="image/*"></div>
         <button type="button" class="btn" id="btn-upload-photo">Unggah Foto ke Galeri</button>
@@ -733,7 +479,7 @@
 
   <div class="floating-bar">
     <div class="floating-inner">
-      <a id="main-wa-btn" class="btn-wa-main" href="https://api.whatsapp.com/send?phone=6281283309050&text=Halo%20Admin,%20saya%20ingin%20pesan%20unit%20Saladin%20Mansion%20Tower%20A" target="_blank">Pesan via WhatsApp</a>
+      <a id="main-wa-btn" class="btn-wa-main" href="https://wa.me/6281283309050?text=Halo%20Admin,%20saya%20ingin%20pesan%20unit%20Saladin%20Mansion%20Tower%20A" target="_blank">Fast Respon WhatsApp</a>
       <button type="button" class="btn-admin-toggle" id="btn-toggle-admin" title="Pengaturan Admin">⚙️</button>
     </div>
   </div>
@@ -756,7 +502,7 @@
     let state = {
       settings: {
         site_name: 'Saladin Mansion Margonda – Tower A',
-        tagline: 'ruang yang terawat dan nyaman',
+        tagline: 'Nyaman, Bersih, Privasi Aman',
         description: "City View ITC Depok, dekat Stasiun Depok Baru, Margocity, D'Mall, Pesona Square, ITC Depok.",
         whatsapp_number: '6281283309050',
         gallery_title: 'Galeri Foto',
@@ -768,9 +514,31 @@
         text_color: '#1f1d1a',
         font_family: 'Plus Jakarta Sans'
       },
-      prices: [],
-      packages: [],
-      facilities: [],
+      prices: [
+        { id: 'd1', duration: '2 Jam', price: 60000 },
+        { id: 'd2', duration: '3 Jam', price: 70000 },
+        { id: 'd3', duration: '4 Jam', price: 85000 },
+        { id: 'd4', duration: '5 Jam', price: 110000 },
+        { id: 'd5', duration: '6 Jam', price: 130000 },
+        { id: 'd6', duration: '7 Jam', price: 150000 },
+        { id: 'd7', duration: '12 Jam', price: 200000 },
+        { id: 'd8', duration: 'Fullday', price: 250000 }
+      ],
+      packages: [
+        { id: 'pk1', name: 'Morning', time_range: '06.00-12.00', price: 120000 },
+        { id: 'pk2', name: 'Malam', time_range: '21.00-09.00', price: 180000 },
+        { id: 'pk3', name: '1 Minggu', time_range: '7 x 24 Jam', price: 950000 }
+      ],
+      facilities: [
+        { id: 'f1', name: 'TV Digital' },
+        { id: 'f2', name: 'Akses Netflix' },
+        { id: 'f3', name: 'AC Dingin' },
+        { id: 'f4', name: 'Kamar Mandi' },
+        { id: 'f5', name: 'Hair Dryer' },
+        { id: 'f6', name: 'Air Mineral' },
+        { id: 'f7', name: 'Panci Listrik' },
+        { id: 'f8', name: 'Stella Matic Harum' }
+      ],
       categories: [...DEFAULT_CATEGORIES],
       gallery: [],
       selectedCat: 'Semua',
@@ -778,7 +546,7 @@
     };
 
     const formatRp = (n) => 'Rp' + Number(n || 0).toLocaleString('id-ID');
-    const buildWaLink = (txt) => `https://api.whatsapp.com/send?phone=${(state.settings.whatsapp_number || '6281283309050').replace(/\D/g, '')}&text=${encodeURIComponent(txt)}`;
+    const buildWaLink = (txt) => `https://wa.me/${(state.settings.whatsapp_number || '6281283309050').replace(/\D/g, '')}?text=${encodeURIComponent(txt)}`;
     const escapeHtml = (str = '') => String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     const escapeJs = (str = '') => String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
@@ -787,10 +555,7 @@
       document.getElementById('lightbox-cap').textContent = caption || '';
       document.getElementById('lightbox').classList.add('open');
     }
-
-    function closeLightbox() {
-      document.getElementById('lightbox').classList.remove('open');
-    }
+    function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
 
     function notify(msg, isError = false, boxId = null) {
       const toast = document.getElementById('toast');
@@ -834,16 +599,14 @@
         btn.textContent = `Pesan: ${state.selectedBooking.label} (${formatRp(state.selectedBooking.price)})`;
         btn.href = buildWaLink(`Halo Admin ${state.settings.site_name}, saya ingin memesan:\n• Pilihan: ${state.selectedBooking.label}\n• Harga: ${formatRp(state.selectedBooking.price)}\nApakah unit tersedia?`);
       } else {
-        btn.textContent = 'Pesan via WhatsApp';
+        btn.textContent = 'Fast Respon WhatsApp';
         btn.href = buildWaLink(`Halo Admin ${state.settings.site_name}, saya ingin menanyakan ketersediaan unit.`);
       }
     }
 
     function renderGalleryTabs() {
       const tabNames = ['Semua', ...state.categories.map(c => c.name)];
-      if (!tabNames.includes(state.selectedCat)) {
-        state.selectedCat = 'Semua';
-      }
+      if (!tabNames.includes(state.selectedCat)) state.selectedCat = 'Semua';
       document.getElementById('gallery-tabs').innerHTML = tabNames.map(cat =>
         `<button type="button" class="cat-tab ${state.selectedCat === cat ? 'active' : ''}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`
       ).join('');
@@ -851,12 +614,8 @@
       const uploadSelect = document.getElementById('upload-cat');
       if (uploadSelect) {
         const prevVal = uploadSelect.value;
-        uploadSelect.innerHTML = state.categories.map(c =>
-          `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}</option>`
-        ).join('');
-        if (prevVal && state.categories.some(c => c.name === prevVal)) {
-          uploadSelect.value = prevVal;
-        }
+        uploadSelect.innerHTML = state.categories.map(c => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}</option>`).join('');
+        if (prevVal && state.categories.some(c => c.name === prevVal)) uploadSelect.value = prevVal;
       }
     }
 
@@ -865,10 +624,7 @@
       document.getElementById('price-list').innerHTML = state.prices.map(p => {
         const msg = `Halo Admin ${state.settings.site_name}, saya ingin pesan sewa durasi ${p.duration} (${formatRp(p.price)}).`;
         return `<div class="price-row" data-label="${escapeHtml(p.duration)}" data-price="${p.price}">
-          <div>
-            <div class="item-main">${escapeHtml(p.duration)}</div>
-            <div class="item-sub">Pilihan durasi sewa</div>
-          </div>
+          <div><div class="item-main">${escapeHtml(p.duration)}</div><div class="item-sub">Ready Harian</div></div>
           <div class="item-price"><div>${formatRp(p.price)}</div><a class="btn-mini-wa" href="${buildWaLink(msg)}" target="_blank">Pesan</a></div>
         </div>`;
       }).join('');
@@ -935,10 +691,7 @@
     });
 
     async function loadAllData() {
-      if (!sb) {
-        renderPublic();
-        return;
-      }
+      if (!sb) { renderPublic(); return; }
       try {
         const [sRes, pRes, pkgRes, fRes, cRes, gRes] = await Promise.all([
           sb.from('site_settings').select('*').eq('id', 1).maybeSingle(),
@@ -949,9 +702,9 @@
           sb.from('gallery').select('*').order('sort_order').order('id', { ascending: false })
         ]);
         if (sRes.data) state.settings = { ...state.settings, ...sRes.data };
-        if (pRes.data) state.prices = pRes.data;
-        if (pkgRes.data) state.packages = pkgRes.data;
-        if (fRes.data) state.facilities = fRes.data;
+        if (pRes.data && pRes.data.length) state.prices = pRes.data;
+        if (pkgRes.data && pkgRes.data.length) state.packages = pkgRes.data;
+        if (fRes.data && fRes.data.length) state.facilities = fRes.data;
         if (!cRes.error && cRes.data && cRes.data.length) state.categories = cRes.data;
         if (gRes.data) state.gallery = gRes.data;
         renderPublic();
@@ -1014,22 +767,22 @@
       document.getElementById('admin-prices').innerHTML = state.prices.map(p => `<div class="admin-row">
         <input type="text" id="p-dur-${p.id}" value="${escapeHtml(p.duration)}">
         <input type="number" id="p-val-${p.id}" value="${p.price}" style="width:110px;">
-        <button type="button" class="btn btn-save-sm" onclick="updatePrice(${p.id})">Simpan</button>
-        <button type="button" class="btn btn-danger" onclick="deletePrice(${p.id})">Hapus</button>
+        <button type="button" class="btn btn-save-sm" onclick="updatePrice('${p.id}')">Simpan</button>
+        <button type="button" class="btn btn-danger" onclick="deletePrice('${p.id}')">Hapus</button>
       </div>`).join('');
 
       document.getElementById('admin-packages').innerHTML = state.packages.map(pkg => `<div class="admin-row" style="flex-wrap:wrap;">
         <input type="text" id="pkg-name-${pkg.id}" value="${escapeHtml(pkg.name)}" style="flex:1;">
         <input type="text" id="pkg-time-${pkg.id}" value="${escapeHtml(pkg.time_range)}" style="flex:1;">
         <input type="number" id="pkg-val-${pkg.id}" value="${pkg.price}" style="width:105px;">
-        <button type="button" class="btn btn-save-sm" onclick="updatePackage(${pkg.id})">Simpan</button>
-        <button type="button" class="btn btn-danger" onclick="deletePackage(${pkg.id})">Hapus</button>
+        <button type="button" class="btn btn-save-sm" onclick="updatePackage('${pkg.id}')">Simpan</button>
+        <button type="button" class="btn btn-danger" onclick="deletePackage('${pkg.id}')">Hapus</button>
       </div>`).join('');
 
       document.getElementById('admin-facilities').innerHTML = state.facilities.map(f => `<div class="admin-row">
         <input type="text" id="fac-name-${f.id}" value="${escapeHtml(f.name)}">
-        <button type="button" class="btn btn-save-sm" onclick="updateFacility(${f.id})">Simpan</button>
-        <button type="button" class="btn btn-danger" onclick="deleteFacility(${f.id})">Hapus</button>
+        <button type="button" class="btn btn-save-sm" onclick="updateFacility('${f.id}')">Simpan</button>
+        <button type="button" class="btn btn-danger" onclick="deleteFacility('${f.id}')">Hapus</button>
       </div>`).join('');
 
       document.getElementById('admin-categories').innerHTML = state.categories.map(c => {
@@ -1068,10 +821,7 @@
       };
       const { error } = await sb.from('site_settings').upsert(payload);
       if (error) notify('Gagal menyimpan: ' + error.message, true, 'settings-status');
-      else {
-        notify('Identitas, WA, galeri & tampilan berhasil disimpan!', false, 'settings-status');
-        await loadAllData();
-      }
+      else { notify('Pengaturan berhasil disimpan!', false, 'settings-status'); await loadAllData(); }
     });
 
     document.getElementById('btn-add-price').addEventListener('click', async () => {
@@ -1080,26 +830,22 @@
       if (!duration || !price) return notify('Isi durasi dan harga dulu!', true, 'price-status');
       const { error } = await sb.from('price_items').insert({ duration, price, sort_order: state.prices.length + 1 });
       if (error) return notify('Gagal menambah: ' + error.message, true, 'price-status');
-      document.getElementById('new-price-dur').value = '';
-      document.getElementById('new-price-val').value = '';
-      notify('Harga baru berhasil ditambahkan!', false, 'price-status');
-      await loadAllData();
+      document.getElementById('new-price-dur').value = ''; document.getElementById('new-price-val').value = '';
+      notify('Harga baru ditambahkan!', false, 'price-status'); await loadAllData();
     });
 
     window.updatePrice = async (id) => {
       const duration = document.getElementById(`p-dur-${id}`).value.trim();
       const price = Number(document.getElementById(`p-val-${id}`).value);
-      const { error } = await sb.from('price_items').update({ duration, price }).eq('id', id);
+      const { error } = await sb.from('price_items').update({ duration, price }).eq('id', Number(id));
       if (error) return notify('Gagal menyimpan harga: ' + error.message, true, 'price-status');
-      notify('Perubahan harga berhasil disimpan!', false, 'price-status');
-      await loadAllData();
+      notify('Harga disimpan!', false, 'price-status'); await loadAllData();
     };
 
     window.deletePrice = async (id) => {
-      const { error } = await sb.from('price_items').delete().eq('id', id);
+      const { error } = await sb.from('price_items').delete().eq('id', Number(id));
       if (error) return notify('Gagal menghapus harga: ' + error.message, true, 'price-status');
-      notify('Daftar harga berhasil dihapus!', false, 'price-status');
-      await loadAllData();
+      notify('Harga dihapus!', false, 'price-status'); await loadAllData();
     };
 
     document.getElementById('btn-add-pkg').addEventListener('click', async () => {
@@ -1109,28 +855,23 @@
       if (!name || !time_range || !price) return notify('Lengkapi nama paket, jam, dan harga!', true, 'pkg-status');
       const { error } = await sb.from('packages').insert({ name, time_range, price, sort_order: state.packages.length + 1 });
       if (error) return notify('Gagal menambah paket: ' + error.message, true, 'pkg-status');
-      document.getElementById('new-pkg-name').value = '';
-      document.getElementById('new-pkg-time').value = '';
-      document.getElementById('new-pkg-val').value = '';
-      notify('Paket baru berhasil ditambahkan!', false, 'pkg-status');
-      await loadAllData();
+      document.getElementById('new-pkg-name').value = ''; document.getElementById('new-pkg-time').value = ''; document.getElementById('new-pkg-val').value = '';
+      notify('Paket ditambahkan!', false, 'pkg-status'); await loadAllData();
     });
 
     window.updatePackage = async (id) => {
       const name = document.getElementById(`pkg-name-${id}`).value.trim();
       const time_range = document.getElementById(`pkg-time-${id}`).value.trim();
       const price = Number(document.getElementById(`pkg-val-${id}`).value);
-      const { error } = await sb.from('packages').update({ name, time_range, price }).eq('id', id);
+      const { error } = await sb.from('packages').update({ name, time_range, price }).eq('id', Number(id));
       if (error) return notify('Gagal menyimpan paket: ' + error.message, true, 'pkg-status');
-      notify('Perubahan paket berhasil disimpan!', false, 'pkg-status');
-      await loadAllData();
+      notify('Paket disimpan!', false, 'pkg-status'); await loadAllData();
     };
 
     window.deletePackage = async (id) => {
-      const { error } = await sb.from('packages').delete().eq('id', id);
+      const { error } = await sb.from('packages').delete().eq('id', Number(id));
       if (error) return notify('Gagal menghapus paket: ' + error.message, true, 'pkg-status');
-      notify('Paket berhasil dihapus!', false, 'pkg-status');
-      await loadAllData();
+      notify('Paket dihapus!', false, 'pkg-status'); await loadAllData();
     };
 
     document.getElementById('btn-add-fac').addEventListener('click', async () => {
@@ -1139,23 +880,20 @@
       const { error } = await sb.from('facilities').insert({ name, sort_order: state.facilities.length + 1 });
       if (error) return notify('Gagal menambah fasilitas: ' + error.message, true, 'fac-status');
       document.getElementById('new-fac-name').value = '';
-      notify('Fasilitas berhasil ditambahkan!', false, 'fac-status');
-      await loadAllData();
+      notify('Fasilitas ditambahkan!', false, 'fac-status'); await loadAllData();
     });
 
     window.updateFacility = async (id) => {
       const name = document.getElementById(`fac-name-${id}`).value.trim();
-      const { error } = await sb.from('facilities').update({ name }).eq('id', id);
+      const { error } = await sb.from('facilities').update({ name }).eq('id', Number(id));
       if (error) return notify('Gagal menyimpan fasilitas: ' + error.message, true, 'fac-status');
-      notify('Fasilitas berhasil disimpan!', false, 'fac-status');
-      await loadAllData();
+      notify('Fasilitas disimpan!', false, 'fac-status'); await loadAllData();
     };
 
     window.deleteFacility = async (id) => {
-      const { error } = await sb.from('facilities').delete().eq('id', id);
+      const { error } = await sb.from('facilities').delete().eq('id', Number(id));
       if (error) return notify('Gagal menghapus fasilitas: ' + error.message, true, 'fac-status');
-      notify('Fasilitas berhasil dihapus!', false, 'fac-status');
-      await loadAllData();
+      notify('Fasilitas dihapus!', false, 'fac-status'); await loadAllData();
     };
 
     document.getElementById('btn-add-cat').addEventListener('click', async () => {
@@ -1164,15 +902,13 @@
       const { error } = await sb.from('gallery_categories').insert({ name, sort_order: state.categories.length + 1 });
       if (error) return notify('Gagal menambah kategori: ' + error.message, true, 'cat-status');
       document.getElementById('new-cat-name').value = '';
-      notify('Kategori galeri berhasil ditambahkan!', false, 'cat-status');
-      await loadAllData();
+      notify('Kategori galeri ditambahkan!', false, 'cat-status'); await loadAllData();
     });
 
     window.updateCategory = async (id, oldName) => {
       const newName = document.getElementById(`cat-name-${id}`).value.trim();
       if (!newName) return notify('Nama kategori tidak boleh kosong!', true, 'cat-status');
       const numericId = Number(id);
-
       if (!Number.isNaN(numericId)) {
         const { error } = await sb.from('gallery_categories').update({ name: newName }).eq('id', numericId);
         if (error) return notify('Gagal mengubah kategori: ' + error.message, true, 'cat-status');
@@ -1180,22 +916,18 @@
         const { error } = await sb.from('gallery_categories').insert({ name: newName, sort_order: state.categories.length + 1 });
         if (error) return notify('Gagal menyimpan kategori: ' + error.message, true, 'cat-status');
       }
-
       if (oldName && oldName !== newName) {
         await sb.from('gallery').update({ category: newName }).eq('category', oldName);
         if (state.selectedCat === oldName) state.selectedCat = newName;
       }
-
-      notify('Nama kategori galeri berhasil disimpan!', false, 'cat-status');
-      await loadAllData();
+      notify('Nama kategori galeri disimpan!', false, 'cat-status'); await loadAllData();
     };
 
     window.deleteCategory = async (id, catName) => {
-      const { error } = await sb.from('gallery_categories').delete().eq('id', id);
+      const { error } = await sb.from('gallery_categories').delete().eq('id', Number(id));
       if (error) return notify('Gagal menghapus kategori: ' + error.message, true, 'cat-status');
       if (state.selectedCat === catName) state.selectedCat = 'Semua';
-      notify('Kategori galeri berhasil dihapus!', false, 'cat-status');
-      await loadAllData();
+      notify('Kategori galeri dihapus!', false, 'cat-status'); await loadAllData();
     };
 
     document.getElementById('btn-upload-photo').addEventListener('click', async () => {
@@ -1214,18 +946,16 @@
       if (dbErr) notify('Gagal simpan galeri: ' + dbErr.message, true, 'upload-status');
       else {
         notify('Foto berhasil ditambahkan ke galeri!', false, 'upload-status');
-        fileInput.value = '';
-        document.getElementById('upload-caption').value = '';
+        fileInput.value = ''; document.getElementById('upload-caption').value = '';
         await loadAllData();
       }
     });
 
     window.deletePhoto = async (id, storagePath) => {
       if (storagePath) await sb.storage.from('saladin-gallery').remove([storagePath]);
-      const { error } = await sb.from('gallery').delete().eq('id', id);
+      const { error } = await sb.from('gallery').delete().eq('id', Number(id));
       if (error) return notify('Gagal menghapus foto: ' + error.message, true, 'upload-status');
-      notify('Foto berhasil dihapus!', false, 'upload-status');
-      await loadAllData();
+      notify('Foto dihapus!', false, 'upload-status'); await loadAllData();
     };
 
     loadAllData();
